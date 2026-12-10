@@ -7,7 +7,13 @@ file:
 command:
   pg_restore --version:
     exit-status: 0
+    stdout:
+      - "(PostgreSQL) 18"
+  pg_dump --version:
+    exit-status: 0
+    stdout:
+      - "(PostgreSQL) 18"
   mc --version:
     exit-status: 0
-  mc --version | grep -q "Version":
-    exit-status: 0
+    stdout:
+      - "RELEASE"
