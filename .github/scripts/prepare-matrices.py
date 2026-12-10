@@ -161,8 +161,8 @@ if __name__ == "__main__":
 
         for app in apps:
             if not os.path.exists(os.path.join("./apps", app)):
-                print(f"App \"{app}\" not found")
-                exit(1)
+                print(f"App \"{app}\" not found, skipping (deleted or renamed)")
+                continue
 
             meta = None
             if os.path.isfile(os.path.join("./apps", app, "metadata.yaml")):
