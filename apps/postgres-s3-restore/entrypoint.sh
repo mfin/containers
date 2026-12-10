@@ -29,7 +29,8 @@ export PGPASSWORD="${INIT_POSTGRES_PASS}"
 
 export AWS_ACCESS_KEY_ID="${MINIO_ACCESS_KEY}"
 export AWS_SECRET_ACCESS_KEY="${MINIO_SECRET_KEY}"
-export AWS_REGION="${AWS_REGION:-us-east-1}"
+# Garage S3 uses the "garage" region by default; override AWS_REGION as needed.
+export AWS_REGION="${AWS_REGION:-garage}"
 export AWS_EC2_METADATA_DISABLED=true
 
 s5cmd --endpoint-url "${MINIO_ENDPOINT}" cp "s3://${MINIO_BUCKET}/${DUMP_FILE}" /tmp/
