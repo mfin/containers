@@ -1,7 +1,13 @@
----
 file:
-  /usr/libexec/postgresql15/pg_dump:
+  /usr/libexec/postgresql18/pg_dump:
     exists: true
   /usr/local/bin/mc:
     exists: true
     mode: "0755"
+command:
+  pg_dump --version:
+    exit-status: 0
+  mc --version:
+    exit-status: 0
+  mc --version | grep -q "Version":
+    exit-status: 0

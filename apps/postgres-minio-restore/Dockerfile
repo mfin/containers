@@ -1,16 +1,24 @@
-FROM ghcr.io/onedr0p/alpine:rolling@sha256:3fbc581cb0fe29830376161ae026e2a765dcc11e1747477fe9ebf155720b8638
+FROM docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 ARG TARGETPLATFORM
 ARG VERSION
 ARG CHANNEL
 
 # renovate: datasource=github-releases depName=minio/mc
-ARG MINIO_VERSION="RELEASE.2024-07-31T15-58-33Z"
+ARG MINIO_VERSION="RELEASE.2025-08-13T08-35-41Z"
 
 #hadolint ignore=DL3018
-RUN apk add --no-cache ca-certificates postgresql15-client~"${VERSION}"
+RUN apk add --no-cache bash ca-certificates curl postgresql18-client~"${VERSION}"
 
-RUN curl https://dl.min.io/client/mc/release/linux-amd64/archive/mc.${MINIO_VERSION} -o /usr/local/bin/mc && \
+RUN addgroup -g 568 kah && \
+    adduser -u 568 -D -G kah kah
+
+RUN set -eux; \
+    case "${TARGETPLATFORM}" in \
+        linux/arm64) MC_ARCH=arm64 ;; \
+        *) MC_ARCH=amd64 ;; \
+    esac; \
+    curl -fL "https://github.com/minio/mc/releases/download/${MINIO_VERSION}/mc.linux-${MC_ARCH}.${MINIO_VERSION}" -o /usr/local/bin/mc; \
     chmod +x /usr/local/bin/mc
 
 USER kah
