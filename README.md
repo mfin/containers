@@ -68,8 +68,8 @@ Each Image will be built with a `rolling` tag, along with tags specific to it's 
 Container | Channel | Image
 --- | --- | ---
 [argocd](https://github.com/mfin/containers/pkgs/container/argocd) | stable | ghcr.io/mfin/argocd
-[postgres-minio-backup](https://github.com/mfin/containers/pkgs/container/postgres-minio-backup) | stable | ghcr.io/mfin/postgres-minio-backup
-[postgres-minio-restore](https://github.com/mfin/containers/pkgs/container/postgres-minio-restore) | stable | ghcr.io/mfin/postgres-minio-restore
+[postgres-s3-backup](https://github.com/mfin/containers/pkgs/container/postgres-s3-backup) | stable | ghcr.io/mfin/postgres-s3-backup
+[postgres-s3-restore](https://github.com/mfin/containers/pkgs/container/postgres-s3-restore) | stable | ghcr.io/mfin/postgres-s3-restore
 
 
 ## Contributing
