@@ -1,5 +1,5 @@
 ---
-app: postgres-minio-restore
+app: postgres-s3-restore
 channels:
   - name: stable
     platforms: ["linux/amd64", "linux/arm64"]

@@ -1,7 +1,7 @@
 file:
   /usr/libexec/postgresql18/pg_dump:
     exists: true
-  /usr/local/bin/mc:
+  /usr/local/bin/s5cmd:
     exists: true
     mode: "0755"
 command:
@@ -13,7 +13,5 @@ command:
     exit-status: 0
     stdout:
       - "(PostgreSQL) 18"
-  mc --version:
+  s5cmd version:
     exit-status: 0
-    stdout:
-      - "RELEASE"

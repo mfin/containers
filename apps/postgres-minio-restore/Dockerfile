@@ -4,8 +4,8 @@ ARG TARGETPLATFORM
 ARG VERSION
 ARG CHANNEL
 
-# renovate: datasource=github-releases depName=minio/mc
-ARG MINIO_VERSION="RELEASE.2025-08-13T08-35-41Z"
+# renovate: datasource=github-releases depName=peak/s5cmd
+ARG S5CMD_VERSION="v2.3.0"
 
 #hadolint ignore=DL3018
 RUN apk add --no-cache bash ca-certificates curl postgresql18-client~"${VERSION}"
@@ -15,11 +15,15 @@ RUN addgroup -g 568 kah && \
 
 RUN set -eux; \
     case "${TARGETPLATFORM}" in \
-        linux/arm64) MC_ARCH=arm64 ;; \
-        *) MC_ARCH=amd64 ;; \
+        linux/arm64) S5CMD_ARCH=Linux-arm64 ;; \
+        *) S5CMD_ARCH=Linux-64bit ;; \
     esac; \
-    curl -fL "https://github.com/minio/mc/releases/download/${MINIO_VERSION}/mc.linux-${MC_ARCH}.${MINIO_VERSION}" -o /usr/local/bin/mc; \
-    chmod +x /usr/local/bin/mc
+    curl -fL "https://github.com/peak/s5cmd/releases/download/${S5CMD_VERSION}/s5cmd_${S5CMD_VERSION#v}_${S5CMD_ARCH}.tar.gz" -o /tmp/s5cmd.tar.gz; \
+    tar -xzf /tmp/s5cmd.tar.gz -C /tmp s5cmd; \
+    mv /tmp/s5cmd /usr/local/bin/s5cmd; \
+    chmod +x /usr/local/bin/s5cmd; \
+    rm -f /tmp/s5cmd.tar.gz; \
+    s5cmd version
 
 USER kah
 
