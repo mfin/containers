@@ -7,7 +7,7 @@ ARG CHANNEL
 # renovate: datasource=github-releases depName=getsops/sops
 ARG SOPS_VERSION="v3.11.0"
 # renovate: datasource=github-releases depName=jkroepke/helm-secrets
-ARG HELM_SECRETS_VERSION="v4.7.5"
+ARG HELM_SECRETS_VERSION="v4.7.11"
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
 ARG KUBECTL_VERSION="v1.35.0"
 
