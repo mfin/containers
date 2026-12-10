@@ -164,9 +164,15 @@ jobs:
 
       - name: Setup Goss
         if: ${{ matrix.image.tests_enabled }}
-        uses: e1himself/goss-installation-action@v1
-        with:
-          version: latest
+        env:
+          GOSS_VERSION: v0.4.10
+        shell: bash
+        run: |
+          curl -fsSL -o /tmp/goss.tar.gz "https://github.com/goss-org/goss/releases/download/${GOSS_VERSION}/goss_${GOSS_VERSION#v}_linux_x86_64.tar.gz"
+          tar -xzf /tmp/goss.tar.gz -C /tmp goss
+          sudo install -m 0755 /tmp/goss /usr/local/bin/goss
+          curl -fsSL -o /tmp/dgoss "https://github.com/goss-org/goss/releases/download/${GOSS_VERSION}/dgoss"
+          sudo install -m 0755 /tmp/dgoss /usr/local/bin/dgoss
 
       - name: Prepare Build Outputs
         id: prepare-build-outputs
