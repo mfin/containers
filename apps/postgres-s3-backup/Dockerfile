@@ -27,7 +27,7 @@ RUN set -eux; \
 
 USER kah
 
-COPY ./apps/postgres-minio-backup/entrypoint.sh /entrypoint.sh
+COPY ./apps/postgres-s3-backup/entrypoint.sh /entrypoint.sh
 
 CMD ["/entrypoint.sh"]
 
