@@ -37,4 +37,4 @@ RUN ln -sf "$(helm env HELM_PLUGINS)/helm-secrets/scripts/wrapper/helm.sh" /usr/
 
 USER $ARGOCD_USER_ID
 
-RUN helm plugin install --version ${HELM_SECRETS_VERSION} https://github.com/jkroepke/helm-secrets
+RUN helm plugin install --version ${HELM_SECRETS_VERSION} --verify=false https://github.com/jkroepke/helm-secrets
